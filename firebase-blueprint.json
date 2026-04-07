@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User's display name" },
+        "email": { "type": "string", "description": "User's email address" },
+        "photoURL": { "type": "string", "description": "User's avatar URL" },
+        "lastSeen": { "type": "timestamp", "description": "Last time the user was active" }
+      },
+      "required": ["uid", "displayName", "email"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "A chat conversation between two users",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array", "description": "Array of user UIDs", "items": { "type": "string" } },
+        "lastMessage": { "type": "string", "description": "Encrypted last message text" },
+        "lastMessageTime": { "type": "timestamp", "description": "Time of the last message" },
+        "updatedAt": { "type": "timestamp", "description": "Last update time" }
+      },
+      "required": ["participants", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A single chat message",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string", "description": "Encrypted message text" },
+        "senderId": { "type": "string", "description": "UID of the sender" },
+        "createdAt": { "type": "timestamp", "description": "Time the message was sent" }
+      },
+      "required": ["text", "senderId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles"
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/Chat" },
+      "description": "Chat conversations"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Messages within a chat"
+    }
+  }
+}

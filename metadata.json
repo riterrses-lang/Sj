@@ -1,0 +1,5 @@
+{
+  "name": "Remix: Nexus Chat",
+  "description": "Защищенный мобильный чат с шифрованием, ИИ-ассистентом и автоудалением сообщений.",
+  "requestFramePermissions": []
+}
